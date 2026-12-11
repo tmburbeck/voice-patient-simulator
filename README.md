@@ -63,7 +63,7 @@ some dependencies have no ARM wheels.
 This is an AI-assisted engineering project. I built it with Claude as a pair-programming partner, and I treat that as
 part of the engineering process, not something to hide.
 
-- **Claude:** drafted most of the code, scripts and scenario text, and suggested approaches when I was stuck.
+- **Claude and Claude Code:** I started in Claude chat for setup and the first working version, then moved to Claude Code to build out the test suite, run script and docs. Between them they drafted most of the code and scenario text, and suggested approaches when I was stuck.
 - **Me:** set the goal and constraints, chose the stack and budget, ran the setup on my own machine, and placed
   and reviewed every test call by listening to the audio and reading the transcripts.
 - **Feedback loop:** problems I found in real calls (the bot drifting off-goal, misstating dates, inventing stage
@@ -138,6 +138,7 @@ a LiveKit Cloud project, a Twilio account with a phone number, and Deepgram and 
 | `fetch_recordings.py` | Downloads the call recording from Twilio |
 | `setup_twilio.py`, `enable_recording.py` | One-time Twilio setup |
 | `tests/test_agent.py` | Unit and LLM-judged tests |
+
 
 
 
