@@ -44,6 +44,18 @@ Sample output: [docs/sample-transcript.txt](docs/sample-transcript.txt) (fiction
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md) explains how it works and why, and [TEST_PLAN.md](TEST_PLAN.md) lists what each scenario probes.
 
+## Tests
+
+```bash
+uv run pytest -q
+```
+
+Three tests run offline (goodbye detection, recording-notice detection, prompt building). Five more, marked `llm`, run the
+patient agent against the real model and judge its replies, such as giving the right date of birth, staying on its goal, and
+hanging up only when the task is done. They are skipped unless `OPENAI_API_KEY` is set, so CI runs only the offline tests.
+
+On Windows on ARM, use an x64 Python 3.12 (for example `uv sync --python cpython-3.12-windows-x86_64-none`), because
+some dependencies have no ARM wheels.
 ## How this was built
 
 This is an AI-assisted engineering project. I built it with Claude as a pair-programming partner, and I treat that as
@@ -124,6 +136,7 @@ a LiveKit Cloud project, a Twilio account with a phone number, and Deepgram and 
 | `fetch_recordings.py` | Downloads the call recording from Twilio |
 | `setup_twilio.py`, `enable_recording.py` | One-time Twilio setup |
 | `tests/test_agent.py` | Unit and LLM-judged tests |
+
 
 
 

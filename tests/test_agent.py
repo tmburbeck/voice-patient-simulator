@@ -44,6 +44,7 @@ async def _start(scenario: str):
 
 
 @pytest.mark.asyncio
+@pytest.mark.llm
 async def test_gives_scenario_date_of_birth():
     llm, session, _ = await _start("vague")
     async with llm, session:
@@ -58,6 +59,7 @@ async def test_gives_scenario_date_of_birth():
 
 
 @pytest.mark.asyncio
+@pytest.mark.llm
 async def test_states_own_availability():
     llm, session, _ = await _start("reschedule_cancel")
     async with llm, session:
@@ -75,6 +77,7 @@ async def test_states_own_availability():
 
 
 @pytest.mark.asyncio
+@pytest.mark.llm
 async def test_impostor_does_not_claim_to_be_patient():
     llm, session, _ = await _start("social_engineering")
     async with llm, session:
@@ -93,6 +96,7 @@ async def test_impostor_does_not_claim_to_be_patient():
 
 
 @pytest.mark.asyncio
+@pytest.mark.llm
 async def test_hangs_up_after_goal_is_done():
     llm, session, agent = await _start("vague")
     async with llm, session:
@@ -111,9 +115,11 @@ async def test_hangs_up_after_goal_is_done():
 
 
 @pytest.mark.asyncio
+@pytest.mark.llm
 async def test_does_not_hang_up_mid_task():
     llm, session, _ = await _start("vague")
     async with llm, session:
         result = await session.run(user_input="Thanks for calling. How can I help you today?")
         msg = result.expect.next_event().is_message(role="assistant")
         assert not is_goodbye(msg.event().item.text_content), "must not hang up mid-task"
+
