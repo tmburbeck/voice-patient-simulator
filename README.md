@@ -1,13 +1,57 @@
-# Patient Caller
+# Voice Patient Simulator
 
-A voice bot that phones a medical office's AI receptionist, plays a patient, and records and transcribes the call to
-find bugs. It's built on LiveKit Agents in pipeline mode: Deepgram speech-to-text, OpenAI gpt-4o-mini, and Cartesia
-text-to-speech, dialing out over a Twilio SIP trunk.
+A Python voice bot that places real outbound phone calls and plays a scripted patient, so you can test a voice AI
+receptionist the way a caller would: wrong dates, interruptions, vague requests, and edge cases. Every call is
+recorded and transcribed with timestamps so the results can be reviewed.
 
-- [ARCHITECTURE.md](ARCHITECTURE.md): how it works and why
-- [TEST_PLAN.md](TEST_PLAN.md): what each scenario probes
-- `reports/transcripts/*.txt` and `reports/audio/*.mp3`: the 10 calls, with matching names
+Built on [LiveKit Agents](https://docs.livekit.io/agents/) in pipeline mode, with each stage swappable:
 
+| Stage | Tool |
+|---|---|
+| Speech-to-text | Deepgram nova-3 |
+| LLM | OpenAI gpt-4o-mini |
+| Text-to-speech | Cartesia |
+| Voice activity / turn detection | Silero VAD + LiveKit turn detector |
+| Telephony | LiveKit outbound SIP trunk, Twilio Elastic SIP trunking |
+
+## How it works
+
+```mermaid
+flowchart LR
+    CLI["run_call.py"] -->|"dispatch agent + scenario JSON"| LK["LiveKit Cloud"]
+    CLI -->|"create SIP participant"| LK
+    LK <-->|"SIP"| TW["Twilio SIP trunk"]
+    TW <-->|"phone network"| TARGET["Target phone line"]
+    LK <--> AGENT["agent.py worker"]
+    AGENT --> STT["Deepgram STT"] --> LLM["OpenAI LLM"] --> TTS["Cartesia TTS"] --> AGENT
+    AGENT --> OUT["Timestamped transcripts (txt + json)"]
+```
+
+1. `run_call.py` dispatches the agent named `patient-caller` with a scenario passed as JSON metadata.
+2. It asks LiveKit to dial the target number through the outbound SIP trunk.
+3. The agent listens, thinks, and speaks through the STT, LLM and TTS pipeline, playing the persona in `scenarios.py`.
+4. When the goal is met, the model calls an `end_call` tool, and a hard time limit ends any call that runs long.
+5. The call is saved as a timestamped transcript, and Twilio's call recording can be downloaded alongside it.
+
+## Features
+
+- A library of scenarios: scheduling, rescheduling, cancelling, refills, hours and location, insurance, vague callers, interrupters, emergencies, and callers asking about someone else.
+- Shared behavior rules: stay on the goal, repeat dates exactly, challenge contradictions, no stage directions, and never ask for the same thing more than three times.
+- Hard call-length cap, and a `--test` flag that dials your own phone instead of the target.
+- Setup scripts for the Twilio trunk, credentials and call recording.
+
+More detail: [ARCHITECTURE.md](ARCHITECTURE.md) explains how it works and why, and [TEST_PLAN.md](TEST_PLAN.md) lists what each scenario probes.
+
+## Limitations and next steps
+
+- Scenarios are scripted, and results are reviewed by reading transcripts. There is no automated pass/fail scoring yet.
+- English only, with no simulated line noise or accents.
+- A pipeline of separate STT, LLM and TTS services adds latency compared with a speech-to-speech model.
+- Next: automatic checks of transcripts against expected behavior, a Telnyx option for telephony, latency metrics per turn, and running scenarios in parallel.
+
+## Responsible use
+
+Only call numbers you own or have explicit permission to test, and tell the owner that calls will be recorded where the law requires it. The target number is set with `TARGET_NUMBER` in `.env`.
 ## Run a call (after setup)
 
 ```bash
@@ -67,3 +111,4 @@ a LiveKit Cloud project, a Twilio account with a phone number, and Deepgram and 
 | `fetch_recordings.py` | Downloads the call recording from Twilio |
 | `setup_twilio.py`, `enable_recording.py` | One-time Twilio setup |
 | `tests/test_agent.py` | Unit and LLM-judged tests |
+
