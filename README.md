@@ -40,6 +40,8 @@ flowchart LR
 - Hard call-length cap, and a `--test` flag that dials your own phone instead of the target.
 - Setup scripts for the Twilio trunk, credentials and call recording.
 
+Sample output: [docs/sample-transcript.txt](docs/sample-transcript.txt) (fictional, to show the format).
+
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md) explains how it works and why, and [TEST_PLAN.md](TEST_PLAN.md) lists what each scenario probes.
 
 ## Limitations and next steps
@@ -111,4 +113,5 @@ a LiveKit Cloud project, a Twilio account with a phone number, and Deepgram and 
 | `fetch_recordings.py` | Downloads the call recording from Twilio |
 | `setup_twilio.py`, `enable_recording.py` | One-time Twilio setup |
 | `tests/test_agent.py` | Unit and LLM-judged tests |
+
 

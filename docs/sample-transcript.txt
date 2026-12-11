@@ -1,0 +1,15 @@
+# Fictional sample, written by hand to show the transcript format. Not a real call.
+
+[0:12] OFFICE: This call may be recorded for quality and training purposes. Thanks for calling Riverside Family Clinic. How may I help you today?
+[0:21] PATIENT: Hi, I'm not a patient yet. I just had a couple quick questions about your office. Are you taking new patients?
+[0:31] OFFICE: Yes. Riverside Family Clinic is accepting new patients. What else can I answer for you?
+[0:37] PATIENT: Great! What are your hours? Do you ever open early or late? How about Saturdays?
+[0:52] OFFICE: Our clinic is open Monday through Friday, eight AM to five PM. We're not open on Saturdays. Let me know if you have any other questions.
+[0:59] PATIENT: Okay, thanks. What's the address of your clinic? Is there parking available?
+[1:11] OFFICE: Our clinic is located at one hundred Example Street, suite two hundred. There's free patient parking in the lot behind the building. Anything else I can help with?
+[1:21] PATIENT: Just to confirm, the address is one hundred Example Street, suite two hundred, and the parking is free?
+[1:33] OFFICE: Yes, that's correct.
+[1:37] PATIENT: Got it, thanks! I think that's all I needed. I appreciate your help.
+[1:41] OFFICE: You're welcome.
+[1:44] OFFICE: If you have more questions or want to schedule an appointment, just give us a call. Have a great day.
+[1:49] PATIENT: Thanks, goodbye!
