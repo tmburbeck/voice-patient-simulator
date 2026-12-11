@@ -1,0 +1,32 @@
+[project]
+name = "patient-caller"
+version = "0.1.0"
+description = "Voice bot that phones a medical office AI receptionist as a simulated patient and records the calls for QA"
+readme = "README.md"
+authors = [
+    { name = "Tim Burbeck", email = "tmburbeck@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "av>=19.0.2",
+    "livekit-agents[cartesia,deepgram,openai,silero]>=0.12.21",
+    "livekit-plugins-cartesia>=1.9.1",
+    "livekit-plugins-deepgram>=1.9.1",
+    "livekit-plugins-openai>=1.9.1",
+    "livekit-plugins-silero>=1.9.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "twilio>=9.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

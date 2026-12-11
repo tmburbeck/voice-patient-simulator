@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+outbound-trunk.json
+
+# Secrets and local-only files
+.env
+CLAUDE.md
+.pytest_cache/
+_private/
+worker.log
+
+_private/
+reports/
+CLAUDE.md
+outbound-trunk.json
+
+*.log
