@@ -44,6 +44,17 @@ Sample output: [docs/sample-transcript.txt](docs/sample-transcript.txt) (fiction
 
 More detail: [ARCHITECTURE.md](ARCHITECTURE.md) explains how it works and why, and [TEST_PLAN.md](TEST_PLAN.md) lists what each scenario probes.
 
+## How this was built
+
+This is an AI-assisted engineering project. I built it with Claude as a pair-programming partner, and I treat that as
+part of the engineering process, not something to hide.
+
+- **Claude:** drafted most of the code, scripts and scenario text, and suggested approaches when I was stuck.
+- **Me:** set the goal and constraints, chose the stack and budget, ran the setup on my own machine, and placed
+  and reviewed every test call by listening to the audio and reading the transcripts.
+- **Feedback loop:** problems I found in real calls (the bot drifting off-goal, misstating dates, inventing stage
+  directions, repeating itself) became rule changes in the agent's prompt, a call-length cap, and fixed patient details.
+- **Verification:** tests in `tests/`, calls reviewed by ear and by transcript, and secrets kept out of the repo.
 ## Limitations and next steps
 
 - Scenarios are scripted, and results are reviewed by reading transcripts. There is no automated pass/fail scoring yet.
@@ -113,5 +124,6 @@ a LiveKit Cloud project, a Twilio account with a phone number, and Deepgram and 
 | `fetch_recordings.py` | Downloads the call recording from Twilio |
 | `setup_twilio.py`, `enable_recording.py` | One-time Twilio setup |
 | `tests/test_agent.py` | Unit and LLM-judged tests |
+
 
 
