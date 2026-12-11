@@ -1,5 +1,7 @@
 # Voice Patient Simulator
 
+![tests](https://github.com/tmburbeck/voice-patient-simulator/actions/workflows/tests.yml/badge.svg)
+
 A Python voice bot that places real outbound phone calls and plays a scripted patient, so you can test a voice AI
 receptionist the way a caller would: wrong dates, interruptions, vague requests, and edge cases. Every call is
 recorded and transcribed with timestamps so the results can be reviewed.
@@ -136,6 +138,7 @@ a LiveKit Cloud project, a Twilio account with a phone number, and Deepgram and 
 | `fetch_recordings.py` | Downloads the call recording from Twilio |
 | `setup_twilio.py`, `enable_recording.py` | One-time Twilio setup |
 | `tests/test_agent.py` | Unit and LLM-judged tests |
+
 
 
 
